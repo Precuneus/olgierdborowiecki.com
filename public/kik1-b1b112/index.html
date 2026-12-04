@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kognitywistyka i komunikacja, propozycja zmian programu</title>
+<style>
+:root{--screen:#0a120e;--ink:#86e0b8;--text:#d9f5e8;--quest:#e8934a;--mono:ui-monospace,Menlo,monospace;--serif:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#070b09}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text)}
+#wrap{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center}
+#map{display:block;width:100%;height:100%;min-width:1000px;min-height:600px}
+.hit{cursor:pointer;outline:none}
+.hit .lab{transition:fill .15s}
+.hit:hover .mk,.hit:focus-visible .mk{filter:brightness(1.35)}
+.hit:hover .lab,.hit:focus-visible .lab{fill:#ffffff}
+.hit.on .mk{filter:brightness(1.5)}
+.hit.on .lab{fill:#ffffff}
+.hit:focus-visible .plate{stroke:var(--ink);stroke-opacity:.9}
+
+/* the bubble, after kogni's term bubble */
+.td-w[hidden]{display:none}
+.td{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));background:#0e1513;border:1px solid rgba(143,154,149,.35);border-radius:14px;padding:16px 18px 15px;box-shadow:0 10px 34px rgba(0,0,0,.55);animation:tdIn .18s ease-out}
+@keyframes tdIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.td{animation:none}}
+.td-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#8f9a95;font-size:20px;line-height:1;cursor:pointer;padding:4px}
+.td-x:hover{color:#dde5e1}
+.td-t{margin:0 22px 8px 0;font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.15;color:var(--c,#f0c060)}
+.td-p p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#dde5e1}
+.td-p p:last-child{margin-bottom:0}
+.td-when{display:inline-block;margin:0 0 8px;font:500 12.5px/1.2 var(--mono);padding:3px 8px;border-radius:6px;border:1px solid rgba(143,154,149,.35);color:#cfd8d4}
+.td-btn{display:inline-block;margin:6px 0 2px;font:600 12.5px/1.2 var(--mono);letter-spacing:.5px;padding:7px 11px;border-radius:8px;border:1px solid rgba(232,147,74,.6);background:rgba(232,147,74,.1);color:#f2b884;cursor:pointer}
+.td-btn:hover{background:rgba(232,147,74,.2);color:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><svg id="map" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Propozycja zmian programu kognitywistyki i komunikacji, studia pierwszego stopnia, po semestrach, z osobami i sprawami do ustalenia"></svg></div>
+
+<div class="td-w" hidden>
+ <div class="td" role="dialog" aria-label="Opis">
+  <button type="button" class="td-x" aria-label="Zamknij">×</button>
+  <p class="td-t"></p>
+  <div class="td-p"></div>
+ </div>
+</div>
+
+<script>
+var NS="http://www.w3.org/2000/svg",INK="#86e0b8",TEXT="#d9f5e8",QUEST="#e8934a",SCREEN="#0a120e",SILVER="#a9b8c8",FRAME="#8f9a95",RES="#6eb4e8";
+/* colour names the kind: a person green, a course blue, a matter to settle orange; a dashed tile is a course that does not exist yet, a struck grey tile a course removed, a faded tile a course left as it is */
+var PAL={
+ zasoby:{glow:RES,sky:["#103252","#08131f","#05070b"]},
+ usun:{glow:FRAME,sky:["#22292b","#121617","#07090a"]}
+};
+var GL={
+ flag:'<path d="M6 21 V3.5" stroke="{c}" stroke-width="1.5"/><path d="M6 4.2 C9 2.9 11 5.5 14 4.3 C15.6 3.7 17 3.7 18.5 4.3 V12.1 C17 11.5 15.6 11.5 14 12.1 C11 13.3 9 10.7 6 12" stroke="{c}" stroke-width="1.3" fill="{c}" fill-opacity=".16"/>',
+ omo:'<rect x="3" y="4" width="12" height="8.2" rx="2.6" stroke="{c}" stroke-width="1.1" opacity=".85"/><path d="M6.2 12.2 L5.6 15.4 L9.2 12.2" stroke="{c}" stroke-width="1" opacity=".85"/><rect x="10" y="11.2" width="11" height="7.6" rx="2.6" stroke="{c}" stroke-width=".9" opacity=".55"/>',
+ art:'<path d="M6 3.5 H14.5 L18.5 7.5 V20.5 H6 Z" stroke="{c}" stroke-width="1.1" opacity=".85"/><path d="M14.5 3.5 V7.5 H18.5" stroke="{c}" stroke-width=".9" opacity=".6"/><path d="M8.5 11 H16 M8.5 14 H16 M8.5 17 H13" stroke="{c}" stroke-width=".9" opacity=".6"/>',
+ code:'<path d="M8.5 7.5 L4 12 L8.5 16.5 M15.5 7.5 L20 12 L15.5 16.5" stroke="{c}" stroke-width="1.3" opacity=".9"/><path d="M13.4 5.5 L10.6 18.5" stroke="{c}" stroke-width="1" opacity=".6"/>',
+ chart:'<path d="M4 19.5 H20" stroke="{c}" stroke-width=".9" opacity=".6"/><rect x="5.5" y="12" width="3" height="7.5" rx=".6" stroke="{c}" stroke-width="1" opacity=".8"/><rect x="10.5" y="8" width="3" height="11.5" rx=".6" stroke="{c}" stroke-width="1" opacity=".8"/><rect x="15.5" y="5" width="3" height="14.5" rx=".6" stroke="{c}" stroke-width="1" opacity=".8"/>',
+ net:'<path d="M5.5 7 L12 12 L5.5 17 M18.5 7 L12 12 L18.5 17" stroke="{c}" stroke-width=".8" opacity=".5"/><circle cx="5.5" cy="7" r="1.8" fill="{c}"/><circle cx="5.5" cy="17" r="1.8" fill="{c}"/><circle cx="12" cy="12" r="2" fill="{c}"/><circle cx="18.5" cy="7" r="1.8" fill="{c}" opacity=".75"/><circle cx="18.5" cy="17" r="1.8" fill="{c}" opacity=".75"/>',
+ swarm:'<path d="M4 17 C8 9 14 6 20 7" stroke="{c}" stroke-width=".8" opacity=".4"/><circle cx="6" cy="15.5" r="1.1" fill="{c}" opacity=".6"/><circle cx="9.5" cy="11.5" r="1.2" fill="{c}" opacity=".75"/><circle cx="8" cy="18.5" r="1" fill="{c}" opacity=".5"/><circle cx="13.5" cy="9" r="1.3" fill="{c}" opacity=".85"/><circle cx="12.5" cy="13.5" r="1" fill="{c}" opacity=".6"/><circle cx="18" cy="7.5" r="1.5" fill="{c}"/>',
+ pad:'<path d="M7 8 H17 C19.5 8 21 10.5 21 13.5 C21 16.5 19.5 18 17.8 18 C16.4 18 15.6 16.4 14.6 15.4 H9.4 C8.4 16.4 7.6 18 6.2 18 C4.5 18 3 16.5 3 13.5 C3 10.5 4.5 8 7 8 Z" stroke="{c}" stroke-width="1.1" opacity=".85"/><path d="M7.5 11 V14 M6 12.5 H9" stroke="{c}" stroke-width="1"/><circle cx="16" cy="11.6" r=".9" fill="{c}"/><circle cx="17.6" cy="13.4" r=".9" fill="{c}" opacity=".7"/>'
+};
+function g(d,c){return d.replace(/\{c\}/g,c);}
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function cx(s){return 190+180*(s-1);}
+var C1=222,C2=276,C3=330,C4=384,I1=456,I2=512;
+
+var E=[
+ {id:"robert",k:"person",x:250,y:96,n:"robert|poczobut",title:"Robert Poczobut",when:"prodziekan do spraw kognitywistyki",body:["Autor propozycji z 3 grudnia, napisanej po rozmowie z Anetą Niczyporuk. Łączna liczba godzin i punktów zostaje ta sama.","Broni algorytmów inspirowanych naturą. Widzi w nich wgląd w obliczenia naturalne, a na wydziale są osoby zajmujące się bioinformatyką."]},
+ {id:"piotr",k:"person",x:410,y:96,n:"piotr|kozak",title:"Piotr Kozak",when:"dziekan",body:["Propozycja wydaje mu się w porządku. Algorytmy inspirowane naturą usunąłby, bo „wygląda mi to na jakiś michałek”.","Blok informatyczny przesunąłby o semestr wcześniej. Programowanie z AI w semestrze 1, wizualizacja w 2, sieci neuronowe w 3, gry w 4."]},
+ {id:"aneta",k:"person",x:570,y:96,n:"aneta|niczyporuk",title:"Aneta Niczyporuk",body:["Chce mieć analizę i wizualizację danych w tym samym semestrze co metodologię badań psychologicznych ze statystyką.","Chce ją współtworzyć z prowadzącymi wizualizację, aby oba przedmioty składały się na spójną całość."]},
+ {id:"olgierd",k:"person",x:730,y:96,n:"olgierd|borowiecki",title:"Olgierd Borowiecki",body:["Prowadzi Wstęp do kognitywistyki 2 z mocnym naciskiem na neurokognitywistykę. Ten wariant zastępuje osobny przedmiot Neurokognitywistyka 2, więc spełnia zasadę Maji Kittel.","Zaproponował też dodatkowy przedmiot o współpracy z dużymi modelami językowymi. Czeka na odpowiedź Piotra Kozaka."]},
+ {id:"maja",k:"person",x:890,y:96,n:"maja|kittel",title:"Maja Kittel",body:["Jej zasada z 22 października. Każdy przedmiot potrzebuje drugiej osoby zdolnej go poprowadzić, także przy prowadzących spoza uczelni. Wymagają tego centrum i Polska Komisja Akredytacyjna.","Nadgodziny mają maleć o 10% rocznie. Według Roberta Poczobuta liczy się to dla całego wydziału, a miejscowe wzrosty są dopuszczalne."]},
+ {id:"inf",k:"open-person",x:1050,y:96,n:"prowadzący|z informatyki",title:"Prowadzący z informatyki",body:["Wydział Informatyki przysłał propozycję 23 listopada. Opisuje treści przedmiotów, a prowadzących ani punktów nie wskazuje."]},
+
+ {id:"arg",k:"item",gl:"omo",s:2,y:C1,n:"argumentacja|i retoryka",title:"Argumentacja i retoryka",when:"semestr 2 · konwersatorium 30 godzin",body:["Dotąd 15 godzin wykładu i 15 godzin ćwiczeń."]},
+ {id:"psy",k:"item",gl:"art",s:2,y:C2,n:"psychologia|procesów|poznawczych",title:"Psychologia procesów poznawczych",when:"semestr 2 · wykład 30 godzin",body:["Dotąd 15 godzin wykładu."]},
+ {id:"wst",k:"item",gl:"art",s:2,y:C3,n:"wstęp do|kognitywistyki 2",title:"Wstęp do kognitywistyki 2",when:"semestr 2 · 60 godzin",body:["Zostaje w programie. Olgierd Borowiecki poprowadzi go z mocnym naciskiem na neurokognitywistykę, więc osobna Neurokognitywistyka 2 wypada z propozycji."]},
+ {id:"log",k:"item",gl:"omo",s:3,y:C1,n:"logika|kognitywna",title:"Logika kognitywna",when:"semestr 3 · konwersatorium 30 godzin",body:["Dotąd 15 godzin wykładu i 15 godzin ćwiczeń."]},
+ {id:"met",k:"same",gl:"art",s:3,y:C2,n:"metodologia|ze statystyką",title:"Metodologia badań psychologicznych ze statystyką",when:"semestr 3 · 75 godzin · bez zmian",body:["Obok niej Aneta Niczyporuk chce mieć analizę i wizualizację danych."]},
+ {id:"emo",k:"gone",gl:"art",s:5,y:C1,n:"emocje,|interakcje|i struktury",title:"Emocje, interakcje i struktury społeczne",when:"semestr 5 · usunięty",body:["Jego 15 godzin wykładu i 15 godzin ćwiczeń przechodzi na nowe przedmioty."]},
+ {id:"fps",k:"item",gl:"omo",s:6,y:C1,n:"filozofia|psychiatrii",title:"Filozofia psychiatrii",when:"semestr 6 · konwersatorium 30 godzin",body:["Dotąd 15 godzin wykładu i 15 godzin ćwiczeń."]},
+
+ {id:"prog",k:"open-item",gl:"code",s:2,y:I1,move:-1,n:"programowanie|z narzędziami AI",title:"Programowanie z wykorzystaniem narzędzi AI",when:"semestr 2 · laboratorium 30 godzin · nowy",body:["Zastępuje Programowanie 1. Uczy Pythona od podstaw, a narzędzia sztucznej inteligencji (AI) pomagają pisać, objaśniać i sprawdzać kod."]},
+ {id:"ana",k:"open-item",gl:"chart",s:3,y:I1,move:-1,n:"analiza|i wizualizacja|danych",title:"Analiza danych i ich wizualizacja z wykorzystaniem narzędzi AI",when:"semestr 3 · laboratorium 30 godzin · nowy",body:["Zastępuje Programowanie 2. Informatycy proponowali ją do wyboru obok programowania zaawansowanego, a propozycja Roberta Poczobuta czyni ją obowiązkową.","Czyszczenie, przekształcanie i eksploracja danych, wizualizacje interaktywne, opowiadanie danymi."]},
+ {id:"sn",k:"item",gl:"net",s:4,y:I1,move:-1,n:"sieci|neuronowe",title:"Sieci neuronowe",when:"semestr 4 · laboratorium 30 godzin · bez zmian",body:["Od perceptronu wielowarstwowego do sieci konwolucyjnych, modeli generatywnych i dużych modeli językowych."]},
+ {id:"alg",k:"open-item",gl:"swarm",s:4,y:I2,fade:true,n:"algorytmy|inspirowane|naturą",title:"Algorytmy inspirowane naturą",when:"semestr 4 · laboratorium 15 godzin · nowy",body:["Algorytmy genetyczne, rojowe, mrówkowe i pszczele, zastosowane do konkretnych problemów.","Robert Poczobut go broni, Piotr Kozak chce go usunąć."]},
+ {id:"gry",k:"open-item",gl:"pad",s:5,y:I1,move:-1,n:"programowanie|gier",title:"Wprowadzenie do programowania gier komputerowych z elementami sztucznej inteligencji",when:"semestr 5 · laboratorium 30 godzin · nowy",body:["Zastępuje Sztuczną inteligencję z semestru 3. Pygame, autonomiczne zachowania postaci, podstawy uczenia ze wzmocnieniem.","Kończy się autorskim projektem gry."]},
+ {id:"sys",k:"gone",gl:"art",s:5,y:I2,n:"systemy|inteligentne",title:"Systemy inteligentne",when:"semestr 5 · usunięty",body:["Jego 30 godzin wykładu przechodzi na nowe przedmioty."]},
+
+ {id:"f15",k:"quest",x:300,y:652,n:"30 wolnych|godzin",title:"30 wolnych godzin",body:["Usunięcie Systemów inteligentnych oraz Emocji, interakcji i struktur społecznych zwalnia 60 godzin. Dłuższy wykład z psychologii procesów poznawczych zabiera 15, algorytmy inspirowane naturą kolejne 15. Bez Neurokognitywistyki 2 zostaje 30 godzin do rozdysponowania, a bez algorytmów 45.","Plik informatyków zawiera jeszcze laboratorium na 15 godzin, wybrane metody sztucznej inteligencji w eksploracji danych. Uczy klasyfikacji i grupowania danych w Pythonie, więc łączy się ze statystyką z semestru 3."]},
+ {id:"fkol",k:"quest",x:600,y:652,btn:true,n:"kolejność|semestrów",title:"Kolejność semestrów",body:["Wariant Roberta zostawia analizę danych w semestrze 3, obok metodologii ze statystyką. Wariant Piotra przesuwa blok informatyczny o semestr wcześniej.","Zmiany obejmą dopiero rocznik przyjęty od przyszłego roku. Oba warianty można więc wprowadzić od semestru 1, a wybór zależy od tego, czy analiza danych ma towarzyszyć statystyce."]},
+ {id:"fprow",k:"quest",x:900,y:652,n:"prowadzący|i punkty",title:"Prowadzący i punkty",body:["Propozycja nie wskazuje prowadzących ani punktów. W październiku Robert Poczobut prosił, aby każdy nowy przedmiot miał konkretnego prowadzącego z deklaracją.","Olgierd Borowiecki uznał to za największe pytanie."]}
+];
+
+/* the phosphor screen */
+var S=document.getElementById("map"),W=1200,H=720,defs=mk("defs",{},S);
+defs.innerHTML='<pattern id="ph-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 L0 0 0 32" fill="none" stroke="'+FRAME+'" stroke-width=".5" stroke-opacity=".13"/></pattern>'+
+ '<pattern id="ph-scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="'+FRAME+'" fill-opacity=".07"/></pattern>'+
+ '<radialGradient id="ph-vig" cx="50%" cy="50%" r="72%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>'+
+ '<filter id="ph-bloom" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ '<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>'+
+ '<filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+ Object.keys(PAL).map(function(k){var p=PAL[k];return '<radialGradient id="sky-'+k+'" cx="30%" cy="22%" r="95%"><stop offset="0" stop-color="'+p.sky[0]+'"/><stop offset=".55" stop-color="'+p.sky[1]+'"/><stop offset="1" stop-color="'+p.sky[2]+'"/></radialGradient><linearGradient id="wash-'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.glow+'" stop-opacity=".13"/><stop offset="1" stop-color="'+p.glow+'" stop-opacity=".03"/></linearGradient>';}).join("");
+mk("rect",{width:W,height:H,rx:10,fill:SCREEN},S);
+mk("rect",{width:W,height:H,rx:10,fill:"url(#ph-grid)"},S);
+var layer=mk("g",{},S);
+mk("rect",{width:W,height:H,rx:10,fill:"url(#ph-scan)","pointer-events":"none"},S);
+mk("rect",{width:W,height:H,rx:10,fill:"url(#ph-vig)","pointer-events":"none"},S);
+[[5,5,1,1],[W-5,5,-1,1],[5,H-5,1,-1],[W-5,H-5,-1,-1]].forEach(function(c){mk("path",{d:"M"+c[0]+" "+(c[1]+c[3]*14)+" L"+c[0]+" "+c[1]+" L"+(c[0]+c[2]*14)+" "+c[1],fill:"none",stroke:FRAME,"stroke-width":1.5,"stroke-opacity":.7,"pointer-events":"none"},S);});
+
+function txt(x,y,s,a,p){var t=mk("text",a,p||layer);t.setAttribute("x",x);t.setAttribute("y",y);t.textContent=s;return t;}
+var MONO="ui-monospace,Menlo,monospace";
+txt(100,36,"kognitywistyka i komunikacja, studia I stopnia · propozycja zmian programu · 4 grudnia, 10.00",{"font-size":11.5,"font-family":MONO,fill:TEXT,"fill-opacity":.7,"letter-spacing":".5"});
+var VAR=txt(1180,36,"wariant roberta",{"font-size":11.5,"font-family":MONO,"font-weight":600,fill:QUEST,"fill-opacity":.9,"text-anchor":"end","letter-spacing":"1"});
+
+/* the semesters as lanes, the zones named along the left edge */
+for(var s=1;s<=6;s++){
+ mk("rect",{x:cx(s)-86,y:160,width:172,height:455,rx:10,fill:FRAME,"fill-opacity":.03,stroke:FRAME,"stroke-width":1,"stroke-opacity":.28},layer);
+ txt(cx(s),186,"SEMESTR "+s,{"text-anchor":"middle","font-size":10.5,"font-family":MONO,"font-weight":600,"letter-spacing":"2",fill:TEXT,"fill-opacity":.55});
+}
+mk("path",{d:"M104 420 H1176",stroke:FRAME,"stroke-width":1,"stroke-opacity":.3,"stroke-dasharray":"4 5"},layer);
+[["KTO",104,INK],["KOGNITYWISTYKA",300,RES],["INFORMATYKA",515,RES],["DO USTALENIA",655,QUEST]].forEach(function(z){
+ txt(58,z[1],z[0],{"text-anchor":"middle","font-size":10.5,"font-family":MONO,"font-weight":600,"letter-spacing":"2",fill:z[2],"fill-opacity":.8,transform:"rotate(-90 58 "+z[1]+")"});
+});
+
+/* Aneta's pairing, data analysis beside the statistics */
+var LINK=mk("path",{fill:"none",stroke:SILVER,"stroke-width":1,"stroke-opacity":.55,"stroke-dasharray":"2 4"},layer);
+
+var hits={};
+function hitGroup(id,label,p){var h=mk("g",{"class":"hit",tabindex:0,role:"button","aria-label":label,"data-id":id},p||layer);hits[id]=h;return h;}
+function plate(h,x,y,text,fill,anchor){
+ var rows=text.split("|"),w=Math.max.apply(null,rows.map(function(r){return Math.ceil(r.length*6.4);}))+10,th=rows.length*13.5+4,bx,by;
+ if(anchor==="r"){bx=x;by=y-th/2;}else{bx=x-w/2;by=y-9;}
+ mk("rect",{"class":"plate",x:bx,y:by,width:w,height:th,rx:3,fill:SCREEN,"fill-opacity":.88,stroke:"none"},h);
+ rows.forEach(function(r,k){var t=mk("text",{"class":"lab",x:anchor==="r"?bx+5:x,y:by+12.5+k*13.5,"text-anchor":anchor==="r"?"start":"middle","font-size":10.8,"font-family":MONO,fill:fill},h);t.textContent=r;});
+ return {x:bx,y:by,w:w,h:th};
+}
+function tile(h,x,y,key,glyph,open){
+ var p=PAL[key],G=mk("g",{transform:"translate("+(x-15)+" "+(y-15)+") scale("+(30/44)+")"},h);
+ if(!open)mk("rect",{x:-2,y:-2,width:48,height:48,rx:12,fill:p.glow,opacity:key==="usun"?.08:.22,filter:"url(#halo)"},G);
+ mk("rect",{width:44,height:44,rx:10,fill:"url(#sky-"+key+")",opacity:open?.6:1},G);
+ mk("rect",{width:44,height:44,rx:10,fill:"url(#wash-"+key+")"},G);
+ mk("rect",{x:.75,y:.75,width:42.5,height:42.5,rx:9.25,fill:"none",stroke:p.glow,"stroke-width":1.5,"stroke-opacity":open?.45:.5,"stroke-dasharray":open?"3 3":"none"},G);
+ if(!open)mk("path",{d:"M4.5 11.5 L4.5 4.5 L11.5 4.5 M32.5 39.5 L39.5 39.5 L39.5 32.5",fill:"none",stroke:p.glow,"stroke-width":.8,opacity:.6},G);
+ var f=mk("g",{transform:"translate(7 7) scale(1.25)",fill:"none","stroke-linecap":"round","stroke-linejoin":"round",filter:"url(#lift)",opacity:open?.75:1},G);f.innerHTML=g(GL[glyph],p.glow);
+}
+/* a dot is a person, a dashed ring a person not yet named, a flag a matter the meeting settles, a tile a course */
+var POS={};
+E.forEach(function(e){
+ var x=e.s?cx(e.s)-62:e.x,y=e.y,col=INK,box,off=19;
+ POS[e.id]={x:x,y:y};
+ var h=hitGroup(e.id,e.title);
+ var m=mk("g",{"class":"mk",filter:"url(#ph-bloom)"},h);
+ if(e.k==="person")mk("circle",{cx:x,cy:y,r:6.5,fill:INK},m);
+ else if(e.k==="open-person")mk("circle",{cx:x,cy:y,r:6.5,fill:"none",stroke:INK,"stroke-width":1.4,"stroke-dasharray":"2.4 2.2"},m);
+ else if(e.k==="quest"){var q=mk("g",{transform:"translate("+(x-12)+" "+(y-13)+")",fill:"none","stroke-linecap":"round","stroke-linejoin":"round"},m);q.innerHTML=g(GL.flag,QUEST);col=QUEST;off=18;}
+ else{m.removeAttribute("filter");col=RES;
+  if(e.k==="gone"){tile(m,x,y,"usun",e.gl,false);mk("path",{d:"M"+(x-17)+" "+(y+17)+" L"+(x+17)+" "+(y-17),stroke:FRAME,"stroke-width":1.4,"stroke-opacity":.8},m);col=FRAME;}
+  else tile(m,x,y,"zasoby",e.gl,e.k==="open-item");
+  if(e.k==="same")h.setAttribute("opacity",.55);
+ }
+ box=e.s?plate(h,x+20,y,e.n,col,"r"):plate(h,x,y+off,e.n,col,"m");
+ var L=Math.min(x-17,box.x),T=Math.min(y-17,box.y),R2=Math.max(x+17,box.x+box.w),Bt=Math.max(y+17,box.y+box.h);
+ mk("rect",{x:L,y:T,width:R2-L,height:Bt-T,fill:"transparent"},h);
+});
+
+/* Robert's order and Piotr's: the informatics block slides one semester earlier, the nature-inspired lab fades */
+var T=0,TARGET=0,raf=null;
+function apply(){
+ var ease=T<.5?2*T*T:1-Math.pow(-2*T+2,2)/2;
+ E.forEach(function(e){
+  if(e.move)hits[e.id].setAttribute("transform","translate("+(e.move*180*ease)+" 0)");
+  if(e.fade)hits[e.id].setAttribute("opacity",1-.78*ease);
+ });
+ var m=POS.met,a=POS.ana,ax=a.x-180*ease;
+ LINK.setAttribute("d","M"+m.x+" "+(m.y+17)+" C"+m.x+" "+(m.y+90)+" "+ax+" "+(a.y-90)+" "+ax+" "+(a.y-17));
+}
+function step(){var d=TARGET-T;if(Math.abs(d)<.01){T=TARGET;apply();raf=null;return;}T+=Math.sign(d)*Math.min(Math.abs(d),.035);apply();raf=requestAnimationFrame(step);}
+function toggle(){TARGET=TARGET?0:1;VAR.textContent=TARGET?"wariant piotra":"wariant roberta";if(BTN)BTN.textContent=TARGET?"pokaż wariant Roberta":"pokaż wariant Piotra";if(matchMedia("(prefers-reduced-motion: reduce)").matches){T=TARGET;apply();}else if(!raf)raf=requestAnimationFrame(step);}
+apply();
+
+/* the bubble */
+var WR=document.querySelector(".td-w"),BB=WR.querySelector(".td"),TT=BB.querySelector(".td-t"),PP=BB.querySelector(".td-p"),OPEN=null,BTN=null;
+var DATA={};E.forEach(function(e){DATA[e.id]=e;});
+function colorOf(id){var e=DATA[id];if(e.k==="quest")return QUEST;if(e.k==="gone")return FRAME;if(e.s)return RES;return INK;}
+function close(){WR.hidden=true;if(OPEN&&hits[OPEN])hits[OPEN].classList.remove("on");OPEN=null;BTN=null;}
+function show(id){
+ if(OPEN===id){close();return;}
+ if(OPEN&&hits[OPEN])hits[OPEN].classList.remove("on");
+ var e=DATA[id];OPEN=id;hits[id].classList.add("on");BTN=null;
+ BB.style.setProperty("--c",colorOf(id));TT.textContent=e.title;PP.innerHTML="";
+ if(e.when){var w=document.createElement("span");w.className="td-when";w.textContent=e.when;PP.appendChild(w);}
+ (e.body||[]).forEach(function(t){var p=document.createElement("p");p.textContent=t;PP.appendChild(p);});
+ if(e.btn){BTN=document.createElement("button");BTN.type="button";BTN.className="td-btn";BTN.textContent=TARGET?"pokaż wariant Roberta":"pokaż wariant Piotra";BTN.addEventListener("click",function(ev){ev.stopPropagation();toggle();});PP.appendChild(BTN);}
+ WR.hidden=false;
+ var r=hits[id].getBoundingClientRect(),bw=BB.offsetWidth,bh=BB.offsetHeight,m=12;
+ var left=Math.max(m,Math.min(innerWidth-bw-m,r.left+r.width/2-bw/2)),top=r.bottom+8;
+ if(top+bh>innerHeight-m)top=Math.max(m,r.top-bh-8);
+ BB.style.left=left+"px";BB.style.top=top+"px";
+}
+Object.keys(hits).forEach(function(id){var h=hits[id];
+ h.addEventListener("click",function(ev){ev.stopPropagation();show(id);});
+ h.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();show(id);}});
+});
+BB.querySelector(".td-x").addEventListener("click",close);
+document.addEventListener("click",function(ev){if(OPEN&&!ev.target.closest(".td")&&!ev.target.closest(".hit"))close();});
+addEventListener("keydown",function(ev){if(ev.key==="Escape")close();});
+addEventListener("resize",close);
+document.getElementById("wrap").addEventListener("scroll",close,{passive:true});
+</script>
+</body>
+</html>
