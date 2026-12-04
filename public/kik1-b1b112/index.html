@@ -36,7 +36,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text)
 </style>
 </head>
 <body>
-<div id="wrap"><svg id="map" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Propozycja zmian programu kognitywistyki i komunikacji, studia pierwszego stopnia, po semestrach, z osobami i sprawami do ustalenia"></svg></div>
+<div id="wrap"><svg id="map" viewBox="0 0 1200 590" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Propozycja zmian programu kognitywistyki i komunikacji, studia pierwszego stopnia, po semestrach, z osobami i sprawami do ustalenia"></svg></div>
 
 <div class="td-w" hidden>
  <div class="td" role="dialog" aria-label="Opis">
@@ -67,13 +67,14 @@ var GL={
 function g(d,c){return d.replace(/\{c\}/g,c);}
 function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 var LW=155;function cx(s){return 250+LW*(s-.5);}
-var R1=116,R1b=166,R2=216,R7=266,I1=336,I2=386;
+var R1=116,R1b=166,R2=216,R3=266,R7=316,I1=386,I2=436;
 
 var E=[
  {id:"aneta",k:"open-person",head:true,x:128,y:R7,n:"aneta|niczyporuk",title:"Aneta Niczyporuk",body:["Chce mieć analizę i wizualizację danych w tym samym semestrze co metodologię badań psychologicznych ze statystyką.","Chce ją współtworzyć z prowadzącymi wizualizację, aby oba przedmioty składały się na spójną całość.","Na mapie przy metodologii badań psychologicznych ze statystyką, do potwierdzenia."]},
  {id:"olgierd",k:"person",head:true,x:128,y:141,n:"olgierd|borowiecki",title:"Olgierd Borowiecki",body:["Prowadzi Wstęp do kognitywistyki 2 z mocnym naciskiem na neurokognitywistykę. Ten wariant zastępuje osobny przedmiot Neurokognitywistyka 2, więc spełnia zasadę Maji Kittel.","Proponuje przedmiot Umysł rozszerzony o model językowy, który sam poprowadzi. W semestrze 3 poprowadzi Neuronaukę obliczeniową."]},
  {id:"maja",k:"open-person",head:true,x:128,y:R2,n:"maja|kittel",title:"Maja Kittel",body:["Jej zasada z 22 października. Każdy przedmiot potrzebuje drugiej osoby zdolnej go poprowadzić, także przy prowadzących spoza uczelni. Wymagają tego centrum i Polska Komisja Akredytacyjna.","Nadgodziny mają maleć o 10% rocznie. Według Roberta Poczobuta liczy się to dla całego wydziału, a miejscowe wzrosty są dopuszczalne.","Na mapie przy argumentacji i retoryce, której konwersatorium zaproponowała, do potwierdzenia."]},
- {id:"inf",k:"open-person",head:true,x:128,y:361,n:"prowadzący|z informatyki",title:"Prowadzący z informatyki",body:["Wydział Informatyki przysłał propozycję 23 listopada. Opisuje treści przedmiotów, a prowadzących ani punktów nie wskazuje."]},
+ {id:"inni",k:"open-person",head:true,x:128,y:R3,n:"prowadzący|do wpisania",title:"Prowadzący do wpisania",body:["Miejsce na osoby prowadzące psychologię procesów poznawczych, logikę kognitywną i filozofię psychiatrii."]},
+ {id:"inf",k:"open-person",head:true,x:128,y:411,n:"prowadzący|z informatyki",title:"Prowadzący z informatyki",body:["Wydział Informatyki przysłał propozycję 23 listopada. Opisuje treści przedmiotów, a prowadzących ani punktów nie wskazuje."]},
 
  {id:"wst1",k:"same",gl:"art",s:1,y:R1,n:"wstęp do|kognitywistyki 1",title:"Wstęp do kognitywistyki 1",when:"semestr 1 · 60 godzin · bez zmian",body:["Prowadzi Olgierd Borowiecki."]},
  {id:"nk1",k:"same",gl:"art",s:1,y:R1b,n:"neurokogni-|tywistyka",title:"Neurokognitywistyka",when:"semestr 1 · 60 godzin · bez zmian",body:["Prowadzi Olgierd Borowiecki. Studenci żałują, że trwa tylko jeden semestr, więc w semestrze 2 jej linię kontynuuje Wstęp do kognitywistyki 2."]},
@@ -82,6 +83,9 @@ var E=[
  {id:"met",k:"same",gl:"art",s:3,y:R7,n:"metodologia|ze statystyką",title:"Metodologia badań psychologicznych ze statystyką",when:"semestr 3 · 75 godzin · bez zmian",body:["Obok niej Aneta Niczyporuk chce mieć analizę i wizualizację danych."]},
  {id:"nobl",k:"open-item",gl:"net",s:4,y:R1,n:"neuronauka|obliczeniowa",title:"Neuronauka obliczeniowa",when:"semestr 4 · nowy · godziny do ustalenia",body:["Prowadzi Olgierd Borowiecki."]},
 
+ {id:"psy",k:"item",gl:"art",s:2,y:R3,n:"psychologia|procesów|poznawczych",title:"Psychologia procesów poznawczych",when:"semestr 2 · wykład 30 godzin",body:["Dotąd 15 godzin wykładu."]},
+ {id:"log",k:"item",gl:"omo",s:3,y:R3,n:"logika|kognitywna",title:"Logika kognitywna",when:"semestr 3 · konwersatorium 30 godzin",body:["Dotąd 15 godzin wykładu i 15 godzin ćwiczeń."]},
+ {id:"fps",k:"item",gl:"omo",s:6,y:R3,n:"filozofia|psychiatrii",title:"Filozofia psychiatrii",when:"semestr 6 · konwersatorium 30 godzin",body:["Dotąd 15 godzin wykładu i 15 godzin ćwiczeń."]},
  {id:"prog",k:"open-item",gl:"code",s:1,y:I1,n:"programowanie|z narzędziami AI",title:"Programowanie z wykorzystaniem narzędzi AI",when:"semestr 1 · laboratorium 30 godzin · nowy",body:["Zastępuje Programowanie 1. Uczy Pythona od podstaw, a narzędzia sztucznej inteligencji (AI) pomagają pisać, objaśniać i sprawdzać kod."]},
  {id:"ana",k:"open-item",gl:"chart",s:3,y:I1,n:"analiza|i wizualizacja|danych",title:"Analiza danych i ich wizualizacja z wykorzystaniem narzędzi AI",when:"semestr 3 · laboratorium 30 godzin · nowy",body:["Zastępuje Programowanie 2. Informatycy proponowali ją do wyboru obok programowania zaawansowanego, a propozycja Roberta Poczobuta czyni ją obowiązkową.","Czyszczenie, przekształcanie i eksploracja danych, wizualizacje interaktywne, opowiadanie danymi."]},
  {id:"sn",k:"item",gl:"net",s:4,y:I1,n:"sieci|neuronowe",title:"Sieci neuronowe",when:"semestr 4 · laboratorium 30 godzin · bez zmian",body:["Od perceptronu wielowarstwowego do sieci konwolucyjnych, modeli generatywnych i dużych modeli językowych."]},
@@ -89,13 +93,13 @@ var E=[
  {id:"gry",k:"open-item",gl:"pad",s:5,y:I1,n:"programowanie|gier",title:"Wprowadzenie do programowania gier komputerowych z elementami sztucznej inteligencji",when:"semestr 5 · laboratorium 30 godzin · nowy",body:["Zastępuje Sztuczną inteligencję z semestru 3. Pygame, autonomiczne zachowania postaci, podstawy uczenia ze wzmocnieniem.","Kończy się autorskim projektem gry."]},
  {id:"sys",k:"gone",gl:"art",s:5,y:I2,n:"systemy|inteligentne",title:"Systemy inteligentne",when:"semestr 5 · usunięty",body:["Jego 30 godzin wykładu przechodzi na nowe przedmioty."]},
 
- {id:"f15",k:"quest",x:420,y:470,n:"15 wolnych|godzin",title:"15 wolnych godzin",body:["Usunięcie Systemów inteligentnych oraz Emocji, interakcji i struktur społecznych zwalnia 60 godzin. Dłuższy wykład z psychologii procesów poznawczych zabiera 15, Umysł rozszerzony o model językowy 30. Zostaje więc 15 godzin do rozdysponowania, a godziny Neuronauki obliczeniowej w semestrze 3 są do ustalenia.","Te 15 godzin może też wypełnić laboratorium z pliku informatyków, wybrane metody sztucznej inteligencji w eksploracji danych. Uczy klasyfikacji i grupowania danych w Pythonie, więc łączy się ze statystyką z semestru 3."]},
- {id:"fkol",k:"quest",x:700,y:470,n:"kolejność|semestrów",title:"Kolejność semestrów",body:["Programowanie z AI zaczyna blok informatyczny w semestrze 1. Analiza danych idzie w semestrze 3, razem z metodologią ze statystyką, o co prosiła Aneta Niczyporuk. Sieci neuronowe i gry zostają w semestrach 4 i 5.","Zmiany obejmą dopiero rocznik przyjęty od przyszłego roku, więc ten układ można wprowadzić od razu."]},
- {id:"fprow",k:"quest",x:980,y:470,n:"prowadzący|i punkty",title:"Prowadzący i punkty",body:["Propozycja nie wskazuje prowadzących ani punktów. W październiku Robert Poczobut prosił, aby każdy nowy przedmiot miał konkretnego prowadzącego z deklaracją.","Olgierd Borowiecki uznał to za największe pytanie."]}
+ {id:"f15",k:"quest",x:420,y:520,n:"15 wolnych|godzin",title:"15 wolnych godzin",body:["Usunięcie Systemów inteligentnych oraz Emocji, interakcji i struktur społecznych zwalnia 60 godzin. Dłuższy wykład z psychologii procesów poznawczych zabiera 15, Umysł rozszerzony o model językowy 30. Zostaje więc 15 godzin do rozdysponowania, a godziny Neuronauki obliczeniowej w semestrze 3 są do ustalenia.","Te 15 godzin może też wypełnić laboratorium z pliku informatyków, wybrane metody sztucznej inteligencji w eksploracji danych. Uczy klasyfikacji i grupowania danych w Pythonie, więc łączy się ze statystyką z semestru 3."]},
+ {id:"fkol",k:"quest",x:700,y:520,n:"kolejność|semestrów",title:"Kolejność semestrów",body:["Programowanie z AI zaczyna blok informatyczny w semestrze 1. Analiza danych idzie w semestrze 3, razem z metodologią ze statystyką, o co prosiła Aneta Niczyporuk. Sieci neuronowe i gry zostają w semestrach 4 i 5.","Zmiany obejmą dopiero rocznik przyjęty od przyszłego roku, więc ten układ można wprowadzić od razu."]},
+ {id:"fprow",k:"quest",x:980,y:520,n:"prowadzący|i punkty",title:"Prowadzący i punkty",body:["Propozycja nie wskazuje prowadzących ani punktów. W październiku Robert Poczobut prosił, aby każdy nowy przedmiot miał konkretnego prowadzącego z deklaracją.","Olgierd Borowiecki uznał to za największe pytanie."]}
 ];
 
 /* the phosphor screen */
-var S=document.getElementById("map"),W=1200,H=540,defs=mk("defs",{},S);
+var S=document.getElementById("map"),W=1200,H=590,defs=mk("defs",{},S);
 defs.innerHTML='<pattern id="ph-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 L0 0 0 32" fill="none" stroke="'+FRAME+'" stroke-width=".5" stroke-opacity=".13"/></pattern>'+
  '<pattern id="ph-scan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="'+FRAME+'" fill-opacity=".07"/></pattern>'+
  '<radialGradient id="ph-vig" cx="50%" cy="50%" r="72%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>'+
@@ -117,12 +121,12 @@ var VAR=txt(1180,36,"",{"font-size":11.5,"font-family":MONO,"font-weight":600,fi
 
 /* the semesters as lanes, the zones named along the left edge */
 for(var s=1;s<=6;s++){
- mk("rect",{x:cx(s)-75.5,y:56,width:151,height:364,rx:10,fill:FRAME,"fill-opacity":.03,stroke:FRAME,"stroke-width":1,"stroke-opacity":.28},layer);
+ mk("rect",{x:cx(s)-75.5,y:56,width:151,height:414,rx:10,fill:FRAME,"fill-opacity":.03,stroke:FRAME,"stroke-width":1,"stroke-opacity":.28},layer);
  txt(cx(s),80,"SEMESTR "+s,{"text-anchor":"middle","font-size":10.5,"font-family":MONO,"font-weight":600,"letter-spacing":"2",fill:TEXT,"fill-opacity":.55});
 }
-mk("path",{d:"M104 300 H1176",stroke:FRAME,"stroke-width":1,"stroke-opacity":.3,"stroke-dasharray":"4 5"},layer);
-[191,241].forEach(function(y){mk("path",{d:"M104 "+y+" H1176",stroke:FRAME,"stroke-width":.8,"stroke-opacity":.18,"stroke-dasharray":"1 4"},layer);});
-[["KOGNITYWISTYKA",191,RES],["INFORMATYKA",361,RES],["DO USTALENIA",474,QUEST]].forEach(function(z){
+mk("path",{d:"M104 350 H1176",stroke:FRAME,"stroke-width":1,"stroke-opacity":.3,"stroke-dasharray":"4 5"},layer);
+[191,241,291].forEach(function(y){mk("path",{d:"M104 "+y+" H1176",stroke:FRAME,"stroke-width":.8,"stroke-opacity":.18,"stroke-dasharray":"1 4"},layer);});
+[["KOGNITYWISTYKA",216,RES],["INFORMATYKA",411,RES],["DO USTALENIA",524,QUEST]].forEach(function(z){
  txt(58,z[1],z[0],{"text-anchor":"middle","font-size":10.5,"font-family":MONO,"font-weight":600,"letter-spacing":"2",fill:z[2],"fill-opacity":.8,transform:"rotate(-90 58 "+z[1]+")"});
 });
 
