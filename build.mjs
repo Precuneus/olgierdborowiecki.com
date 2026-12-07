@@ -22,8 +22,13 @@ const pages = ['index.html', 'blog/index.html', 'blog/game-of-probabilities/inde
 const js = (code) => esbuild.transformSync(code, { loader: 'js', minify: true, legalComments: 'none', charset: 'utf8' }).code.trim();
 const css = (code) => esbuild.transformSync(code, { loader: 'css', minify: true, legalComments: 'none', charset: 'utf8' }).code.trim();
 
+// the visit counter goes right after <body> on every page
+const licznik = readFileSync(join(root, 'src', '_licznik.html'), 'utf8');
+
 for (const page of pages) {
   let html = readFileSync(join(root, 'src', page), 'utf8');
+  if (!/<body\b[^>]*>/.test(html)) throw new Error(`${page}: no <body> to put the counter after`);
+  html = html.replace(/<body\b[^>]*>/, (tag) => `${tag}\n${licznik}`);
   const kept = [];
   const keep = (s) => `\u0000${kept.push(s) - 1}\u0000`;
 
